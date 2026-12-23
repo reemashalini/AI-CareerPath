@@ -1,0 +1,7 @@
+<?php
+require_once 'config/db.php'; require_once 'includes/functions.php'; require_login();
+$id=(int)($_GET['id']??0); $s=$pdo->prepare('SELECT * FROM careers WHERE id=?'); $s->execute([$id]); $c=$s->fetch(); if(!$c) redirect('careers.php');
+$pageTitle=$c['title']; require 'includes/header.php'; ?>
+<a class="back-link" href="careers.php">← Back to careers</a><section class="detail-hero"><span class="pill"><i></i><?=e($c['category'])?></span><h1><?=e($c['title'])?></h1><p><?=e($c['description'])?></p><div class="detail-meta"><span>◈ Skills-led career</span><span>↗ Salary varies: <?=e($c['salary_range'])?></span></div></section>
+<div class="content-grid"><section class="panel"><h3>Skills to develop</h3><div class="tag-list"><?php foreach(explode(',',$c['skills']) as $s): ?><span><?=e(trim($s))?></span><?php endforeach; ?></div><h3 class="mt">Your possible next move</h3><p class="muted">Start with the fundamentals, build one practical project, ask for feedback and document your process in your portfolio.</p></section><section class="panel"><h3>Build your path</h3><p class="muted">Follow a complete roadmap based on this career's skills, with projects and career preparation milestones.</p><a class="btn primary full" href="skills.php?career_id=<?=(int)$c['id']?>">Review skill gaps →</a><a class="btn secondary full" href="roadmap.php?career_id=<?=(int)$c['id']?>">Open <?=e($c['title'])?> learning roadmap →</a></section></div>
+<?php require 'includes/footer.php'; ?>
